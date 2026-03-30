@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: hungry-rishi-3300412ffb-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-a96b1f-coll-352f36098050411796dce8e8abcfa7c0/ # e.g. /infallible-naveen-... hungry-rishi-3300412ffb/
+  scaleTargetRef:
+    name: hungry-rishi-3300412ffb-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: hungry-rishi-3300412ffb-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
